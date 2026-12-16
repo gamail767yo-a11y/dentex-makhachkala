@@ -58,55 +58,77 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const clinic = document.querySelector(".clinic-track");
 if (clinic) {
   const scene = clinic.querySelector(".clinic-scene");
-  const slides = [...clinic.querySelectorAll("figure")];
+  const frame = clinic.querySelector(".photos");
+  const slides = [...frame.querySelectorAll("figure")];
   const steps = clinic.querySelector(".clinic-steps");
   const buttons = [...steps.querySelectorAll("button")];
-  const guided = matchMedia("(min-height: 560px) and (prefers-reduced-motion: no-preference)");
+  const guided = matchMedia("(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+  let activeFrame = 0;
   let lastPosition = -1;
-
+  let pendingFrame = false;
+  const clamp = n => Math.max(0, Math.min(1, n));
+  function select(index) {
+    activeFrame = index;
+    buttons.forEach((button, n) => button.setAttribute("aria-pressed", String(index === n)));
+    slides.forEach((slide, n) => {
+      if (guided.matches) slide.setAttribute("aria-hidden", String(index !== n));
+      else slide.removeAttribute("aria-hidden");
+    });
+  }
   function clinicRange() {
     const start = clinic.getBoundingClientRect().top - parseFloat(getComputedStyle(scene).top);
     const distance = clinic.offsetHeight - scene.offsetHeight;
     return { start, distance };
   }
-
   function showInterior() {
     const { start, distance } = clinicRange();
-    if (distance <= 0) return;
-    const position = Math.min(1, Math.max(0, -start / distance)) * (slides.length - 1);
+    if (!(distance > 0)) return;
+    const position = clamp(-start / distance) * (slides.length - 1);
     if (position === lastPosition) return;
     lastPosition = position;
-    slides.forEach((slide, index) => {
-      // Keep the previous photo opaque underneath each incoming photo.
-      const blend = Math.min(1, Math.max(0, (position - index + .75) * 2));
-      slide.style.opacity = blend * blend * (3 - 2 * blend);
-      slide.style.setProperty("--zoom", 1 + Math.min(1, Math.abs(position - index)) * .08);
-      const selected = Math.round(position) === index;
-      slide.setAttribute("aria-hidden", String(!selected));
-      buttons[index].setAttribute("aria-pressed", String(selected));
+    slides.forEach((slide, i) => {
+      const alpha = i === 0 ? 1 : clamp((position - i + .68) / .36);
+      slide.style.opacity = alpha * alpha * (3 - 2 * alpha);
     });
+    select(Math.round(position));
   }
-
-  buttons.forEach((button, index) => {
-    button.addEventListener("click", () => {
+  function syncFrame() {
+    pendingFrame = false;
+    if (!guided.matches) select(Math.max(0, Math.min(slides.length - 1, Math.round(frame.scrollLeft / (frame.clientWidth || 1)))));
+  }
+  function goTo(index) {
+    index = Math.max(0, Math.min(slides.length - 1, index));
+    if (guided.matches) {
       const { start, distance } = clinicRange();
-      window.scrollBy({ top: start + distance * index / (slides.length - 1), behavior: "smooth" });
-    });
+      window.scrollBy({top: start + distance * index / (slides.length - 1), behavior: "smooth"});
+    } else {
+      frame.scrollTo({left: frame.clientWidth * index, behavior: reducedMotion.matches ? "instant" : "smooth"});
+    }
+  }
+  buttons.forEach((button, i) => button.addEventListener("click", () => goTo(i)));
+  frame.addEventListener("scroll", () => {
+    if (!pendingFrame && !guided.matches) {
+      pendingFrame = true;
+      requestAnimationFrame(syncFrame);
+    }
+  }, {passive:true});
+  frame.addEventListener("keydown", event => {
+    if (guided.matches || !["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+    event.preventDefault();
+    goTo(event.key === "Home" ? 0 : event.key === "End" ? slides.length - 1 : activeFrame + (event.key === "ArrowRight" ? 1 : -1));
   });
-
   function configureClinic() {
     clinic.classList.toggle("is-guided", guided.matches);
-    steps.hidden = !guided.matches;
+    clinic.classList.toggle("is-swipe", !guided.matches);
+    steps.hidden = false;
+    frame.tabIndex = guided.matches ? -1 : 0;
     updateClinic = guided.matches ? showInterior : null;
     lastPosition = -1;
-    if (guided.matches) {
-      showInterior();
-    } else {
-      for (const slide of slides) {
-        slide.style.removeProperty("opacity");
-        slide.style.removeProperty("--zoom");
-        slide.removeAttribute("aria-hidden");
-      }
+    if (guided.matches) showInterior();
+    else {
+      for (const slide of slides) slide.style.removeProperty("opacity");
+      frame.scrollLeft = activeFrame * frame.clientWidth;
+      syncFrame();
     }
   }
   guided.addEventListener("change", configureClinic);
@@ -135,28 +157,6 @@ if (serviceList) {
   }
   mobile.addEventListener("change", () => setLayout());
   setLayout();
-}
-
-const tour = document.querySelector(".tour");
-if (tour) {
-  const frame = tour.querySelector(".tour-frame");
-  const photos = tour.querySelectorAll("img");
-  const controls = tour.querySelectorAll("button");
-  let current = 0;
-  function showPhoto(index) {
-    if (current === index) return;
-    photos[current].setAttribute("aria-hidden", "true");
-    controls[current].setAttribute("aria-pressed", "false");
-    photos[index].removeAttribute("aria-hidden");
-    controls[index].setAttribute("aria-pressed", "true");
-    current = index;
-  }
-  tour.querySelector(".tour-controls").hidden = false;
-  controls.forEach((button, index) => {
-    button.addEventListener("click", () => showPhoto(index));
-  });
-
-  onSwipe(frame, (step) => showPhoto((current + step + photos.length) % photos.length));
 }
 
 function onSwipe(frame, change) {
@@ -225,7 +225,7 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   }, { threshold: .12, rootMargin: "0px 0px -5%" });
   const reveal = [
     "main section h2", ".service-list", ".pediatric .service-art", ".child-body",
-    ".names", ".tour", "#visit ol", ".review-stage", "#faq .list", ".route-view",
+    ".visit-steps", ".review-stage", "#faq .list", ".route-view",
   ];
   for (const item of document.querySelectorAll(reveal.join(", "))) {
     item.classList.add("animate-on-scroll");

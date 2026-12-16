@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="arrivalInk" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="900">
+      <stop offset="0" stop-color="#ac6f4d" stop-opacity=".24"/>
+      <stop offset=".12" stop-color="#ac6f4d" stop-opacity=".19"/>
+      <stop offset=".18" stop-color="#ac6f4d" stop-opacity=".10"/>
+      <stop offset=".40" stop-color="#ac6f4d" stop-opacity=".10"/>
+      <stop offset=".54" stop-color="#ac6f4d" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ac6f4d" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  <path d="M-128 842C274 920 513 795 745 611C977 427 1175 115 1590 70" stroke="url(#arrivalInk)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+  <path d="M-153 902C210 965 520 858 765 650C1010 442 1215 139 1585 96" stroke="url(#arrivalInk)" stroke-opacity=".57" vector-effect="non-scaling-stroke"/>
+</svg>

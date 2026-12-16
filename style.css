@@ -495,17 +495,6 @@ details p {
   color: white;
   outline-color: #ffcca1;
 }
-.names article + article {
-  border-top: 1px solid var(--rule);
-  margin-top: 32px;
-  padding-top: 32px;
-}
-.names h3 {
-  text-wrap: initial;
-}
-.names .line {
-  margin-top: 28px;
-}
 .photos {
   display: grid;
   grid-template-columns: 1.1fr 1.35fr 1fr;
@@ -530,32 +519,80 @@ figcaption {
 #visit {
   background: #efe6da;
 }
-.visit-intro .action {
-  margin-top: 34px;
+.doctor-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
 }
-ol {
-  padding: 0;
+.doctor-guide p {
+  max-width: 57ch;
+}
+.doctor-guide .line {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+.visit-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 46px);
   list-style: none;
   counter-reset: step;
+  margin-top: clamp(24px, 3vw, 44px);
+  padding: 0;
 }
-li {
-  position: relative;
-  padding-left: 74px;
+.visit-steps li {
   counter-increment: step;
-}
-li + li {
-  padding-top: 26px;
-  margin-top: 26px;
   border-top: 1px solid #cfc3b4;
+  padding-top: 20px;
 }
-li::before {
+.visit-steps li::before {
   content: counter(step, decimal-leading-zero);
-  position: absolute;
-  left: 0;
+  display: block;
+  margin-bottom: 8px;
   color: var(--accent);
-  font:
-    italic 1.65rem/1.4 "Cormorant Garamond",
-    serif;
+  font: italic 600 1.65rem/1.15 "Cormorant Garamond", serif;
+}
+.visit-steps h3 {
+  font-weight: 650;
+}
+.visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: clamp(24px, 3vw, 44px);
+}
+.visit-actions .line {
+  margin-top: 0;
+}
+@media (max-width: 700px) {
+  .doctor-guide {
+    display: block;
+  }
+  .doctor-guide .line {
+    margin-top: 12px;
+  }
+  .visit-steps {
+    display: block;
+  }
+  .visit-steps li {
+    position: relative;
+    padding: 16px 0 16px 38px;
+  }
+  .visit-steps li::before {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    margin: 0;
+    font-size: 1.28rem;
+  }
+  .visit-steps li:last-child {
+    padding-bottom: 0;
+  }
+  .visit-actions {
+    justify-content: center;
+  }
 }
 .row {
   display: flex;
@@ -882,13 +919,6 @@ footer small {
   h3 + p {
     font-size: 1rem;
   }
-  li {
-    padding-left: 50px;
-  }
-  .visit-intro .action {
-    font-size: 0.97rem;
-    padding-inline: 14px;
-  }
   .row {
     flex-wrap: wrap;
   }
@@ -904,9 +934,7 @@ footer small {
   h2 + p {
     margin-top: 16px;
   }
-  .list,
-  .names,
-  ol {
+  .list {
     margin-top: 28px;
   }
   summary {
@@ -924,13 +952,6 @@ footer small {
   }
   dd a {
     max-width: 8em;
-  }
-  .names h3 {
-    font-size: 1.62rem;
-  }
-  .names {
-    border-top: 1px solid var(--rule);
-    padding-top: 26px;
   }
   .photos {
     grid-template-columns: 1fr 1fr;
@@ -955,23 +976,6 @@ footer small {
   figcaption {
     font-size: 0.86rem;
     margin-top: 7px;
-  }
-  #visit .columns {
-    display: flex;
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .visit-intro {
-    display: contents;
-  }
-  .visit-intro .action {
-    order: 1;
-  }
-  li {
-    padding-left: 44px;
-  }
-  li::before {
-    font-size: 1.28rem;
   }
   .row {
     gap: 14px;
@@ -1162,14 +1166,6 @@ footer small {
     font-size: .87rem;
   }
 }
-.source {
-  font-size: 0.95rem;
-  color: var(--soft);
-  max-width: 56ch;
-  margin-top: 32px;
-  padding-top: 23px;
-  border-top: 1px solid var(--rule);
-}
 nav a[aria-current] {
   text-decoration: underline;
   color: var(--accent);
@@ -1192,58 +1188,6 @@ main[id], section[id], main a, main button, footer a {
   scroll-margin-top: calc(var(--bar) + 8px);
 }
 
-.tour {
-  margin-top: 24px;
-}
-.tour-frame {
-  position: relative;
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  cursor: grab;
-  aspect-ratio: 1.7;
-  border-radius: 16px;
-  overflow: hidden;
-}
-.tour-frame img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  transition: opacity .3s ease;
-}
-.tour-frame:active { cursor: grabbing; }
-.tour-frame img:first-child { object-position: 50% 34%; }
-.tour-frame img:last-child { object-position: 50% 60%; }
-.tour-frame img[aria-hidden=true] {
-  opacity: 0;
-}
-.tour-controls:not([hidden]) {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 6px;
-}
-.tour-controls button {
-  position: relative;
-  min-height: 44px;
-  font-size: clamp(.82rem, 1.16vw, 1.02rem);
-  color: var(--soft);
-}
-.tour-controls button[aria-pressed=true] {
-  color: var(--accent);
-}
-.tour-controls button::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 2px;
-  background: currentColor;
-  height: 2px;
-  transform: scaleX(0);
-  transition: transform .32s ease;
-}
-.tour-controls button[aria-pressed=true]::after {
-  transform: scaleX(1);
-}
 @media (max-width: 410px), (min-width: 701px) and (max-width: 790px) {
   .kindergarten { left: 24%; top: 10%; }
   .park { left: 41%; top: 73%; }
@@ -1383,7 +1327,7 @@ main[id], section[id], main a, main button, footer a {
   .animate-on-scroll.animate {
     animation: animationIn .44s cubic-bezier(.22,.7,.3,1) backwards;
   }
-  .animate-on-scroll.animate:is(.review-stage, .names, .tour, .service-list, .route-view) {
+  .animate-on-scroll.animate:is(.review-stage, .service-list, .route-view) {
     animation-delay: .07s;
   }
   details[open] > p, #toggle[aria-expanded="true"] + nav {
@@ -1397,7 +1341,6 @@ main[id], section[id], main a, main button, footer a {
 .hero h1 { font-weight: 600; letter-spacing: -.032em; }
 .hero em { font-weight: 550; }
 .hero .action, .action { font-weight: 650; }
-.names .source:first-child { padding: 0; margin: 0 0 16px; border: 0; color: #f4c29f; }
 .shortcuts {
   background: #efe6da;
   padding: 26px var(--pad);
@@ -1434,13 +1377,6 @@ main[id], section[id], main a, main button, footer a {
 .suggestions { gap: 20px; }
 .suggestions a { color: var(--accent); padding-block: 10px; text-decoration-color: #b7a99e; }
 .suggestions a:hover { color: var(--ink); }
-.tour-controls:not([hidden]) { gap: 0; margin-top: 10px; }
-.tour-controls button { flex: 1; font-size: .95rem; font-weight: 600; border-bottom: 2px solid #cfc3b4; }
-.tour-controls button::after { bottom: -2px; }
-.tour-frame { border-radius: 22px; }
-#visit li::before { font-weight: 600; }
-#visit li h3 { font-weight: 650; }
-#visit .action { margin-top: 22px; }
 @keyframes photo-settle { from { transform: scale(1.045); } }
 @keyframes lead-in { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -1469,9 +1405,6 @@ main[id], section[id], main a, main button, footer a {
   .price-finder form svg { width: 18px; }
   .price-finder button { padding-inline: 16px; font-size: .9rem; }
   .suggestions { font-size: .88rem; gap: 18px; }
-  #visit .action { margin-top: 0; }
-  .tour { margin-top: 22px; }
-  .tour-controls button { font-size: .87rem; }
 }
 @media(max-width: 370px) {
   .price-finder form svg { display: none; }

@@ -1,0 +1,41 @@
+/* Scoped to the separate price page. No catalogue or search logic changes. */
+.price-page .price-shell {
+  width:min(calc(100% - 2 * var(--pad)), 1010px);
+  margin-inline:auto;
+}
+.price-page .price-intro {
+  padding:clamp(24px,3.65vw,53px) 0 clamp(22px,2.6vw,38px);
+  background:linear-gradient(180deg,#f4ede2 0%,#f9f4ed 72%,#fffdfa 100%);
+}
+.price-page .price-heading {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);
+  align-items:end; column-gap:clamp(24px,5vw,72px);
+}
+.price-page .price-lead > a { text-underline-offset:3px; }
+.price-page .price-lead h1 {
+  margin:.19em 0 .12em; font-size:clamp(2.82rem,4.45vw,4.45rem); line-height:1;
+}
+.price-page .price-lead p { margin:0; font-size:clamp(.95rem,1.3vw,1.08rem); line-height:1.5; }
+.price-page .filters:not([hidden]) {
+  align-items:stretch; justify-content:start; flex-direction:column;
+  gap:12px; margin:0;
+}
+.price-page .audience { gap:8px; }
+.price-page .audience button { min-height:44px; padding:8px 19px; }
+.price-page .search { width:100%; max-width:none; }
+.price-page .search label { margin-bottom:5px; font-size:.9rem; }
+.price-page .search input { min-height:48px; }
+.price-page .catalogue { padding-top:clamp(10px,2.2vw,32px); }
+.price-page .rate-group h2 { margin-bottom:clamp(9px,1.15vw,16px); }
+.price-page #results .rates > div { gap:14px clamp(13px,3vw,45px); }
+.price-page #results .rates dd { flex-shrink:0; }
+@media (max-width:760px) {
+ .price-page .price-heading { grid-template-columns:minmax(0,1fr); row-gap:16px; }
+ .price-page .price-intro { padding:17px 0 16px; }
+ .price-page .price-lead h1 { font-size:2.55rem; }
+ .price-page .price-lead p { line-height:1.38; }
+ .price-page .filters:not([hidden]) { gap:9px; }
+ .price-page .search input { min-height:46px; }
+ .price-page .catalogue { padding-top:6px; }
+ .price-page #results .rates > div { padding-block:12px; }
+}

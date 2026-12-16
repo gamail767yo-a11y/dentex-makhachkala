@@ -1,0 +1,99 @@
+/* Experimental mid-page only. The start, price index, and First Visit stay unchanged. */
+#prices .service-list.split { padding-inline:0; }
+#prices .service-list .service-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(150px,28%);
+  align-items: start;
+  column-gap: clamp(18px,4.4vw,78px);
+}
+#prices .service:not([open]) .service-body { display:none; }
+#prices .service-list .rates { grid-column:1; grid-row:1; }
+#prices .service-list .service-art {
+  grid-column:2; grid-row:1 / span 2;
+  position:relative; inset:auto; width:100%; margin:0;
+  aspect-ratio:2.05; border-radius:18px 18px 7px 7px;
+}
+#prices .service-list .service-art img { position:relative; transform:none; animation:none; object-fit:cover; }
+#prices .service-list .service-art figcaption { font-size:.74rem; left:8px; bottom:8px; }
+#prices .service-list .action { grid-column:1; grid-row:2; justify-self:start; }
+#prices .pediatric {
+  background: linear-gradient(#fffdfa 0%,#f8f0e6 23%,#eee0d0 72%,#eadaca 100%);
+  padding-block:clamp(48px,6vw,90px);
+}
+#prices .pediatric .wrap { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(24px,7vw,106px); }
+#prices .pediatric .service-art {
+  align-self:center; min-height:0; aspect-ratio:1.63;
+  border-radius:clamp(34px,7vw,96px) 15px 15px 15px;
+}
+#doctors.guide-warm {
+  background: linear-gradient(180deg,#eadaca 0,#e4d2bf 40%,#f8f4ee 100%);
+  color:var(--ink); padding-block:clamp(42px,5.1vw,74px) clamp(62px,6vw,92px);
+}
+#doctors .doctor-guide {
+  padding:clamp(22px,4.2vw,58px);
+  border:1px solid #cbb5a0;
+  border-radius:clamp(18px,2.6vw,36px);
+  background:#f7eee4;
+}
+#doctors .doctor-guide h2 { font-size:clamp(2.14rem,3.7vw,4.2rem); }
+#doctors .doctor-guide p { color:#54473d; margin-block:12px 0; }
+#doctors .doctor-guide .line { color:#83462c; }
+#clinic { padding-top:clamp(28px,5vw,72px); }
+#clinic .clinic-track.is-guided::after { height:clamp(330px,58svh,590px); }
+#clinic .is-guided .clinic-scene {
+  grid-template-columns:minmax(0,26%) minmax(0,69%);
+  grid-template-rows:1fr 1fr;
+  column-gap:5%; height:min(68svh, calc(100svh - var(--bar) - 65px), 560px);
+}
+#clinic .is-guided h2 { margin-bottom:22px; }
+#clinic .photos {
+  background:#e9ddcd; border-radius:clamp(26px,5vw,74px) 15px 15px 15px;
+}
+#clinic .is-guided .photos img { display:block; width:100%; height:100%; aspect-ratio:auto; transform:none; object-fit:cover; }
+#clinic .photos figure:nth-child(1) img { object-position:50% 55%; }
+#clinic .photos figure:nth-child(2) img { object-position:50% 55%; }
+#clinic .photos figure:nth-child(3) img { object-position:50% 47%; }
+#clinic .clinic-steps button { color:#67584e; }
+#clinic .clinic-steps button[aria-pressed="true"] { color:#8a492f; }
+#clinic .clinic-steps button::after { transition:none; }
+#clinic .is-swipe .photos {
+  display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:100%;
+  gap:0; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory;
+  margin-top:clamp(18px,3vw,34px); scrollbar-width:none;
+}
+#clinic .is-swipe .photos::-webkit-scrollbar { display:none; }
+#clinic .is-swipe .photos figure { grid-column:auto; grid-row:auto; margin:0; scroll-snap-align:start; scroll-snap-stop:always; }
+#clinic .is-swipe .photos img { display:block; width:100%; height:auto; object-fit:cover; border-radius:0; aspect-ratio:1.48; }
+#clinic .is-swipe .photos figcaption { color:#44372d; padding:9px 12px 10px; margin:0; background:#f5e9dc; }
+#clinic .is-swipe .clinic-steps:not([hidden]) { max-width:none; flex-direction:row; gap:6px; }
+#clinic .is-swipe .clinic-steps button { min-width:0; text-align:center; flex:1 1 0; }
+@media (max-width:900px) {
+  #prices .service-list .service-body { grid-template-columns:minmax(0,1fr); }
+  #prices .service-list .service-art { grid-column:1; grid-row:3; margin-top:15px; aspect-ratio:2.3; max-width:420px; }
+  #prices .pediatric .service-art { order:0; align-self:stretch; aspect-ratio:1.98; }
+  #clinic .is-swipe .clinic-steps button { font-size:clamp(.74rem,3.4vw,1rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #clinic .photos { scroll-behavior:auto; }
+}
+#doctors .doctor-guide .line {
+  display:inline-flex; align-items:center; gap:.65em; min-height:46px;
+  padding:8px 18px; border:1px solid #c5a790; border-radius:999px;
+  text-decoration:none;
+}
+#doctors .doctor-guide .line:is(:hover,:focus-visible) { background:#fffaf3; }
+#clinic h2 { animation:none; }
+@media (min-width:901px) {
+  #clinic .is-swipe .clinic-scene {
+    display:grid; grid-template-columns:minmax(0,26%) minmax(0,69%);
+    grid-template-rows:1fr 1fr; column-gap:5%;
+  }
+  #clinic .is-swipe h2 { align-self:end; margin-bottom:22px; }
+  #clinic .is-swipe .photos { margin-top:0; grid-area:1 / 2 / 3 / 3; }
+  #clinic .is-swipe .photos img { aspect-ratio:1.62; }
+  #clinic .is-swipe .clinic-steps:not([hidden]) { flex-direction:column; gap:0; }
+  #clinic .is-swipe .clinic-steps button { text-align:left; }
+}
+@media (max-width:700px) {
+  #prices .pediatric { margin-top:clamp(36px,8vw,62px); }
+}

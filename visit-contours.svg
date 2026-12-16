@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="p0" x1="10%" y1="0%" x2="60%" y2="100%"><stop stop-color="#eee1cf"/><stop offset="1" stop-color="#e3ceb5"/></linearGradient><linearGradient id="p1" x1="10%" y1="0%" x2="60%" y2="100%"><stop stop-color="#f3e8d8"/><stop offset="1" stop-color="#e8d4bb"/></linearGradient><linearGradient id="p2" x1="10%" y1="0%" x2="60%" y2="100%"><stop stop-color="#f6eddf"/><stop offset="1" stop-color="#eddbc4"/></linearGradient><linearGradient id="p3" x1="10%" y1="0%" x2="60%" y2="100%"><stop stop-color="#f9efe0"/><stop offset="1" stop-color="#efdec7"/></linearGradient>
+ <radialGradient id="visibility" gradientUnits="userSpaceOnUse" cx="1310" cy="96" r="690" gradientTransform="matrix(1 0 0 .37 0 60)">
+   <stop stop-color="white" stop-opacity=".91"/><stop offset=".52" stop-color="white" stop-opacity=".77"/><stop offset=".81" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="fade-in" x2="0%" y2="100%"><stop stop-color="white" stop-opacity="0"/><stop offset=".102" stop-color="white" stop-opacity=".94"/><stop offset=".35" stop-color="white"/></linearGradient>
+ <mask id="local"><rect width="1440" height="620" fill="url(#visibility)"/></mask>
+ <mask id="upper"><rect width="1440" height="620" fill="url(#fade-in)"/></mask>
+ <filter id="under" x="-10%" y="-25%" width="125%" height="156%" color-interpolation-filters="sRGB">
+   <feDropShadow dx="-0.8" dy="3" stdDeviation="2.9" flood-color="#896547" flood-opacity=".23"/>
+ </filter>
+ <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="43" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <clipPath id="surface"><path d="M1490-28H999C964 0 934 34 876 42C820 51 759 26 716 62C664 107 729 170 815 183C947 204 1041 154 1134 170C1231 187 1301 239 1413 211L1490 191Z"/></clipPath>
+</defs>
+<g mask="url(#upper)"><g mask="url(#local)">
+ <path d="M1490-28H999C964 0 934 34 876 42C820 51 759 26 716 62C664 107 729 170 815 183C947 204 1041 154 1134 170C1231 187 1301 239 1413 211L1490 191Z" fill="url(#p0)" filter="url(#under)"/><path d="M1490-28H1096C1036-6 1021 34 965 57C907 82 838 46 793 79C760 104 792 142 852 151C938 164 1028 124 1121 135C1223 147 1292 198 1393 173L1490 147Z" fill="url(#p1)" filter="url(#under)"/><path d="M1490-28H1211C1156-13 1119 32 1080 52C1013 87 959 77 909 83C855 89 869 118 922 122C975 126 1052 99 1134 107C1227 115 1295 158 1388 136L1490 110Z" fill="url(#p2)" filter="url(#under)"/><path d="M1490-28H1353C1304-17 1275 3 1212 29C1157 53 1127 71 1144 76C1180 86 1199 88 1238 99C1296 116 1351 115 1391 102L1490 76Z" fill="url(#p3)" filter="url(#under)"/>
+ <rect width="1440" height="620" clip-path="url(#surface)" filter="url(#fiber)" opacity=".12" style="mix-blend-mode:multiply"/>
+</g></g>
+</svg>

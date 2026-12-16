@@ -15,6 +15,9 @@
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="services.css" />
+    <link rel="stylesheet" href="atmosphere.css" />
+    <link rel="stylesheet" href="middle-preview.css" />
+    <link rel="stylesheet" href="arrival-preview.css" />
     <script defer src="app.js"></script>
   </head>
   <body id="top">
@@ -286,33 +289,16 @@
           </div>
         </article>
       </section>
-      <section id="doctors" class="dark">
-        <div class="wrap columns">
+      <section id="doctors" class="guide-warm" aria-labelledby="doctor-heading">
+        <div class="wrap doctor-guide">
           <div>
-            <h2>Как выбрать врача</h2>
-            <p>
-              Не знаете, к кому записаться? Расскажите администратору, что вас беспокоит. Если приём
-              нужен ребёнку, уточните его возраст.
-            </p>
-            <a class="line" href="tel:+79287777700">
-              <svg aria-hidden="true"><use href="#call" /></svg>
-              Позвонить в клинику
-            </a>
+            <h2 id="doctor-heading">Как выбрать врача</h2>
+            <p>Расскажите администратору, что вас беспокоит. Если записываете ребёнка, назовите его возраст. Администратор подскажет, к кому обратиться.</p>
           </div>
-          <div class="names">
-            <p class="source">Кого пациенты благодарят в отзывах</p>
-            <article>
-              <h3>Рукият Алиасхабовна</h3>
-              <p>Саида обращалась к врачу за эстетической реставрацией зубов.</p>
-            </article>
-            <article>
-              <h3>Абусуфиян Шипаутинович Курбанов</h3>
-              <p>Лиана рассказала о приёме у врача вместе с дочерью.</p>
-            </article>
-            <p class="source">
-              Дни приёма уточните по телефону.
-            </p>
-          </div>
+          <a class="line" href="tel:+79287777700">
+            <svg aria-hidden="true"><use href="#call" /></svg>
+            Позвонить в клинику
+          </a>
         </div>
       </section>
 
@@ -320,7 +306,7 @@
         <div class="clinic-track">
           <div class="clinic-scene">
             <h2>Внутри клиники</h2>
-            <div class="photos" id="interiors">
+            <div class="photos" id="interiors" role="region" aria-label="Фотографии клиники">
               <figure>
                 <img loading="lazy" src="stairs.webp" alt="Светлая лестница с подсветкой и растениями у входа" />
                 <figcaption>Лестница в холле</figcaption>
@@ -343,26 +329,10 @@
         </div>
       </section>
 
-      <section id="visit">
-        <div class="wrap columns">
-          <div class="visit-intro">
-            <h2>Первый визит</h2>
-            <div class="tour" role="group" aria-label="Как выглядит клиника">
-              <div class="tour-frame">
-                <img loading="lazy" src="reception.webp" alt="Стойка администратора" />
-                <img loading="lazy" src="waiting.webp" alt="Зона ожидания в клинике" aria-hidden="true" />
-              </div>
-              <div class="tour-controls" hidden>
-                <button type="button" aria-pressed="true">Ресепшен</button>
-                <button type="button" aria-pressed="false">Зона ожидания</button>
-              </div>
-            </div>
-            <a class="action" href="tel:+79287777700">
-              <svg aria-hidden="true"><use href="#call" /></svg>
-              Позвонить и записаться
-            </a>
-          </div>
-          <ol>
+      <section id="visit" aria-labelledby="visit-heading">
+        <div class="wrap">
+          <h2 id="visit-heading">Первый визит</h2>
+          <ol class="visit-steps" role="list">
             <li>
               <h3>Выберите время</h3>
               <p>
@@ -385,6 +355,16 @@
               </p>
             </li>
           </ol>
+          <div class="visit-actions">
+            <a class="action" href="tel:+79287777700">
+              <svg aria-hidden="true"><use href="#call" /></svg>
+              Позвонить и записаться
+            </a>
+            <a class="line" href="#contacts">
+              <svg aria-hidden="true"><use href="#pin" /></svg>
+              Как найти вход
+            </a>
+          </div>
         </div>
       </section>
 
@@ -439,11 +419,11 @@
           </details>
           <details>
             <summary>Сколько стоит консультация?</summary>
-            <p>Консультация бесплатная.</p>
+            <p>Стоимость консультации подскажет администратор при записи.</p>
           </details>
           <details>
             <summary>Можно ли оплатить картой?</summary>
-            <p>Да, мы принимаем банковские карты. Лечение также можно оплатить в рассрочку.</p>
+            <p>Да, мы принимаем банковские карты.</p>
           </details>
           <details>
             <summary>Как перенести приём?</summary>
@@ -456,33 +436,39 @@
         </div>
       </section>
 
-      <section id="contacts">
+      <section id="contacts" aria-labelledby="arrival-heading">
         <div class="wrap">
-          <h2>Как добраться</h2>
-          <div class="directions">
+          <div class="arrival-title">
             <div>
+              <h2 id="arrival-heading">Как добраться</h2>
               <address>Махачкала, проспект Али-Гаджи Акушинского, 190</address>
-              <p>Ориентир — вывеска «Дентекс» над аптекой.</p>
             </div>
-            <a class="line" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~42.972669%2C47.421872">
+            <a class="action route-action" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~42.972669%2C47.421872">
+              <svg aria-hidden="true"><use href="#pin" /></svg>
               Построить маршрут
               <svg aria-hidden="true"><use href="#out" /></svg>
             </a>
           </div>
-          <div class="route-view">
-            <div class="map">
-              <a class="map-link" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~42.972669%2C47.421872"
-                aria-label="Маршрут в Яндекс Картах до Dentex на Акушинского, 190">
-                <img loading="lazy" src="map.svg" alt="" />
-                <span class="place school">Школа № 26</span>
-                <span class="place park">Сквер Шахидов</span>
-                <span class="place kindergarten">Детский сад № 86</span>
-                <span class="map-pin">Dentex</span>
-              </a>
-              <a class="map-credit" href="https://www.openstreetmap.org/copyright">© Участники OpenStreetMap</a>
+          <div class="route-view arrival-view">
+            <figure class="arrival-facade">
+              <img class="facade" loading="lazy" src="front.webp" width="1448" height="1086"
+                alt="Фасад дома на Акушинского, 190 с бирюзовой вывеской «Дентекс» над аптекой" />
+              <figcaption><span>Ориентир</span> Бирюзовая вывеска «Дентекс» над аптекой.</figcaption>
+            </figure>
+            <div class="arrival-map">
+              <div class="map">
+                <a class="map-link" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~42.972669%2C47.421872"
+                  aria-label="Маршрут в Яндекс Картах до Dentex на Акушинского, 190">
+                  <img loading="lazy" src="map.svg" alt="" />
+                  <span class="place school">Школа № 26</span>
+                  <span class="place park">Сквер Шахидов</span>
+                  <span class="place kindergarten">Детский сад № 86</span>
+                  <span class="map-pin">Dentex</span>
+                </a>
+                <a class="map-credit" href="https://www.openstreetmap.org/copyright">© Участники OpenStreetMap</a>
+              </div>
+              <p>Карта района <span>Акушинского, 190</span></p>
             </div>
-            <img class="facade" loading="lazy" src="front.webp"
-              alt="Фасад здания на Акушинского, 190. Вывеска «Дентекс» над аптекой" />
           </div>
           <div class="contact-info">
             <dl>

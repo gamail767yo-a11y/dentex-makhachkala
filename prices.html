@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="services.css" />
+    <link rel="stylesheet" href="price-compact.css" />
     <script defer src="app.js"></script>
     <script defer src="prices.js"></script>
   </head>
@@ -68,43 +69,45 @@
     </header>
     <main id="main">
       <div class="price-intro">
-        <div class="wrap">
-          <a href="index.html">← На главную</a>
-          <h1>Цены</h1>
-          <p>
-            Цены ориентировочные. Уточнить стоимость можно
-            <a href="tel:+79287777700">по телефону</a>.
-          </p>
-        </div>
-      </div>
-      <div class="wrap catalogue">
-        <div class="filters" hidden>
-          <div class="audience" role="group" aria-label="Для кого показать цены">
-            <button data-mode="adult" aria-pressed="true" aria-controls="results">Взрослым</button>
-            <button data-mode="child" aria-pressed="false" aria-controls="results">Детям</button>
+        <div class="wrap price-shell price-heading">
+          <div class="price-lead">
+            <a href="index.html">← На главную</a>
+            <h1>Цены</h1>
+            <p>
+              Цены ориентировочные. Уточнить стоимость можно
+              <a href="tel:+79287777700">по телефону</a>.
+            </p>
           </div>
-          <div class="search">
-            <label for="query">Поиск по прайсу</label>
-            <div class="input-wrap">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="10" cy="10" r="7" />
-                <path d="m15 15 6 6" />
-              </svg>
-              <input
-                type="search"
-                placeholder="Лечение кариеса"
-                id="query"
-                maxlength="120"
-                autocomplete="off"
-                spellcheck="false"
-                aria-controls="results"
-              />
-              <button id="clear" aria-label="Очистить поиск" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
-              </button>
+          <div class="filters" hidden>
+            <div class="audience" role="group" aria-label="Для кого показать цены">
+              <button data-mode="adult" aria-pressed="true" aria-controls="results">Взрослым</button>
+              <button data-mode="child" aria-pressed="false" aria-controls="results">Детям</button>
+            </div>
+            <div class="search">
+              <label for="query">Поиск по прайсу</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6" />
+                </svg>
+                <input
+                  type="search"
+                  placeholder="Лечение кариеса"
+                  id="query"
+                  maxlength="120"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-controls="results"
+                />
+                <button id="clear" aria-label="Очистить поиск" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+      <div class="wrap catalogue price-shell">
         <div id="announcement" class="sr" role="status"></div>
         <div id="results">
           <div class="rate-group" data-audience="adult">

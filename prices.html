@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f9f6f0" />
+    <title>Цены на услуги Dentex — Махачкала, Акушинского, 190</title>
+    <meta
+      name="description"
+      content="Приём взрослых и детей в Dentex на проспекте Акушинского, 190 в Махачкале. Услуги, цены, врачи и запись по телефону."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="services.css" />
+    <script defer src="app.js"></script>
+    <script defer src="prices.js"></script>
+  </head>
+  <body id="top" class="price-page">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="call" viewBox="0 0 24 24">
+        <path
+          d="M5 3h3l2.2 5-2.4 2.4a16 16 0 0 0 5.8 5.8l2.4-2.4 5 2.2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"
+        />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="time" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 6.5V12l4 2" />
+      </symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+    </svg>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="index.html" aria-label="Dentex, в начало">
+          <img src="mark.svg" alt="" />
+          Dentex
+        </a>
+
+        <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+        <nav id="nav" aria-label="Разделы">
+          <a href="#top" aria-current="page">Цены</a>
+          <a href="index.html#doctors">Врачи</a>
+          <a href="index.html#clinic">Клиника</a>
+          <a href="index.html#visit">Первый визит</a>
+          <a href="index.html#reviews">Отзывы</a>
+          <a href="index.html#faq">Вопросы</a>
+          <a href="index.html#contacts">Контакты</a>
+        </nav>
+        <div class="hours">
+          <svg aria-hidden="true"><use href="#time" /></svg>
+          <span>
+            Пн–сб 8:00–20:00
+            <br />
+            Вс 9:00–17:00
+          </span>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="price-intro">
+        <div class="wrap">
+          <a href="index.html">← На главную</a>
+          <h1>Цены</h1>
+          <p>
+            Цены ориентировочные. Уточнить стоимость можно
+            <a href="tel:+79287777700">по телефону</a>.
+          </p>
+        </div>
+      </div>
+      <div class="wrap catalogue">
+        <div class="filters" hidden>
+          <div class="audience" role="group" aria-label="Для кого показать цены">
+            <button data-mode="adult" aria-pressed="true" aria-controls="results">Взрослым</button>
+            <button data-mode="child" aria-pressed="false" aria-controls="results">Детям</button>
+          </div>
+          <div class="search">
+            <label for="query">Поиск по прайсу</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <input
+                type="search"
+                placeholder="Лечение кариеса"
+                id="query"
+                maxlength="120"
+                autocomplete="off"
+                spellcheck="false"
+                aria-controls="results"
+              />
+              <button id="clear" aria-label="Очистить поиск" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="announcement" class="sr" role="status"></div>
+        <div id="results">
+          <div class="rate-group" data-audience="adult">
+            <h2>Лечение зубов</h2>
+            <dl class="rates">
+              <div>
+                <dt>Лечение среднего кариеса</dt>
+                <dd>1 600 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение глубокого кариеса</dt>
+                <dd>2 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Эстетическая реставрация</dt>
+                <dd>3 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение пульпита, один канал</dt>
+                <dd>2 800 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение пульпита, два канала</dt>
+                <dd>3 200 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение пульпита, три канала</dt>
+                <dd>3 600 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение периодонтита, одно посещение</dt>
+                <dd>600 ₽</dd>
+              </div>
+              <div>
+                <dt>Распломбирование одного канала</dt>
+                <dd>500 ₽</dd>
+              </div>
+              <div>
+                <dt>Извлечение инструмента из канала</dt>
+                <dd>1 000–1 500 ₽</dd>
+              </div>
+              <div>
+                <dt>Реставрация без удаления нерва</dt>
+                <dd>2 500 ₽</dd>
+              </div>
+              <div>
+                <dt>Вкладка</dt>
+                <dd>1 600 ₽</dd>
+              </div>
+              <div>
+                <dt>Анкерный штифт</dt>
+                <dd>400 ₽</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="rate-group" data-audience="child">
+            <h2>Детский приём</h2>
+            <dl class="rates">
+              <div>
+                <dt>Лечение молочных зубов</dt>
+                <dd>1 500–2 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Удаление молочного зуба</dt>
+                <dd>400–500 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение постоянного зуба с несформированными корнями</dt>
+                <dd>
+                  <a class="ask" href="tel:+79287777700" aria-label="Уточнить стоимость по телефону">
+                    Уточнить стоимость
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Удаление сформированного зуба</dt>
+                <dd>800 ₽</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="rate-group" data-audience="adult">
+            <h2>Гигиена и отбеливание</h2>
+            <dl class="rates">
+              <div>
+                <dt>Снятие зубного камня</dt>
+                <dd>
+                  <a class="ask" href="tel:+79287777700" aria-label="Уточнить стоимость по телефону">
+                    Уточнить стоимость
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Глубокая чистка зубного камня</dt>
+                <dd>3 500–4 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Световое отбеливание</dt>
+                <dd>5 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Химическое отбеливание</dt>
+                <dd>3 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение дёсен, одна процедура</dt>
+                <dd>300 ₽</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="rate-group" data-audience="adult">
+            <h2>Удаление и имплантация</h2>
+            <dl class="rates">
+              <div>
+                <dt>Удаление зуба</dt>
+                <dd>800 ₽</dd>
+              </div>
+              <div>
+                <dt>Сложное удаление</dt>
+                <dd>1 200–1 500 ₽</dd>
+              </div>
+              <div>
+                <dt>Простое удаление зуба мудрости</dt>
+                <dd>1 500 ₽</dd>
+              </div>
+              <div>
+                <dt>Удаление зуба мудрости средней сложности</dt>
+                <dd>2 500 ₽</dd>
+              </div>
+              <div>
+                <dt>Удаление ретинированного зуба</dt>
+                <dd>4 500 ₽</dd>
+              </div>
+              <div>
+                <dt>Удаление зуба с патологической подвижностью</dt>
+                <dd>600 ₽</dd>
+              </div>
+              <div>
+                <dt>Наложение швов</dt>
+                <dd>500 ₽</dd>
+              </div>
+              <div>
+                <dt>Вскрытие и дренирование очага воспаления</dt>
+                <dd>1 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Иссечение уздечки верхней и нижней челюсти</dt>
+                <dd>3 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Удаление экзостоза</dt>
+                <dd>1 000–3 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Лечение альвеолита</dt>
+                <dd>300–500 ₽</dd>
+              </div>
+              <div>
+                <dt>Установка импланта</dt>
+                <dd>
+                  <a class="ask" href="tel:+79287777700" aria-label="Уточнить стоимость по телефону">
+                    Уточнить стоимость
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="rate-group" data-audience="adult">
+            <h2>Коронки и протезы</h2>
+            <dl class="rates">
+              <div>
+                <dt>Временная пластмассовая коронка</dt>
+                <dd>800 ₽</dd>
+              </div>
+              <div>
+                <dt>Металлокерамическая коронка</dt>
+                <dd>3 000–4 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Съёмный пластмассовый протез</dt>
+                <dd>8 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Протез с мягкими крючками</dt>
+                <dd>10 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Мягкий протез «Ациталл»</dt>
+                <dd>15 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Бюгельный протез</dt>
+                <dd>15 000–20 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Подгонка основы протеза (перебазировка)</dt>
+                <dd>1 500–2 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Снятие штампованной коронки</dt>
+                <dd>200 ₽</dd>
+              </div>
+              <div>
+                <dt>Снятие керамической или цельнолитой коронки</dt>
+                <dd>300 ₽</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="rate-group" data-audience="adult">
+            <h2>Исправление прикуса</h2>
+            <dl class="rates">
+              <div>
+                <dt>Брекет-система</dt>
+                <dd>
+                  <a class="ask" href="tel:+79287777700" aria-label="Уточнить стоимость по телефону">
+                    Уточнить стоимость
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Полный курс лечения на обеих челюстях</dt>
+                <dd>
+                  <a class="ask" href="tel:+79287777700" aria-label="Уточнить стоимость по телефону">
+                    Уточнить стоимость
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div id="empty" hidden>
+            <h2>Совпадений нет</h2>
+            <p>Попробуйте другое название или смените раздел.</p>
+            <button class="line">Сбросить поиск</button>
+          </div>
+        </div>
+        <div class="support">
+          <div>
+            <h2>Не нашли нужную услугу?</h2>
+            <p>Администратор подскажет, к какому врачу обратиться.</p>
+          </div>
+          <a class="action" href="tel:+79287777700">
+            <svg aria-hidden="true"><use href="#call" /></svg>
+            Позвонить в клинику
+          </a>
+        </div>
+      </div>
+    </main>
+    <footer class="dark price-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="brand" href="index.html">
+              <img alt="" src="mark.svg" />
+              Dentex
+            </a>
+            <p>Стоматология в Махачкале</p>
+          </div>
+          <div>
+            <h3>Пациентам</h3>
+            <a href="index.html#prices">Услуги</a>
+            <a href="index.html#doctors">Врачи</a>
+            <a href="index.html#visit">Первый визит</a>
+            <a href="index.html#faq">Частые вопросы</a>
+          </div>
+          <div>
+            <h3>Контакты</h3>
+            <a href="tel:+79287777700">+7 (928) 777-77-00</a>
+            <a href="index.html#contacts">
+              Махачкала, проспект
+              <br />
+              Али-Гаджи Акушинского, 190
+            </a>
+          </div>
+          <div>
+            <h3>Часы работы</h3>
+            <p>
+              Пн–сб 8:00–20:00
+              <br />
+              Вс 9:00–17:00
+            </p>
+          </div>
+        </div>
+        <div class="row">
+          <small>Имеются противопоказания. Необходима консультация специалиста.</small>
+          <a href="#top">Наверх ↑</a>
+        </div>
+      </div>
+    </footer>
+    <aside class="dock" aria-label="Связаться с клиникой" hidden>
+      <a href="tel:+79287777700">Позвонить</a>
+    </aside>
+  </body>
+</html>

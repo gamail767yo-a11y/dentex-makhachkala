@@ -138,25 +138,84 @@ if (clinic) {
 const serviceList = document.querySelector(".service-list");
 if (serviceList) {
   const services = [...serviceList.querySelectorAll("details")];
-  function setLayout(selected = services.find((item) => item.open) ?? services[0]) {
-    const split = !mobile.matches;
-    serviceList.classList.toggle("split", split);
-    for (const section of services) {
-      if (split) section.open = section === selected;
-      section.querySelector("summary").setAttribute("aria-disabled", String(split && section.open));
-    }
-    queueUpdate();
-  }
+  let selected;
+  let finishTransition = () => {};
+
   for (const section of services) {
+    section.removeAttribute("name");
     const summary = section.querySelector("summary");
+    const body = section.querySelector(".service-body");
+    const clip = document.createElement("div");
+    clip.className = "service-clip";
+    body.before(clip);
+    clip.append(body);
+
     summary.addEventListener("click", (event) => {
-      if (mobile.matches) return;
       event.preventDefault();
-      if (!section.open) setLayout(section);
+      finishTransition();
+      const previous = selected;
+      selected = previous === section ? undefined : section;
+      const outgoing = previous?.querySelector(".service-clip");
+
+      if (selected) section.open = true;
+      if (previous) {
+        previous.classList.add("is-closing");
+        outgoing.inert = true;
+      }
+      const height = selected ? clip.offsetHeight : 0;
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const outgoingHeight = outgoing?.offsetHeight || 0;
+      const animations = [];
+      const animate = (el, frames, options = {}) => {
+        if (reducedMotion.matches || !el?.animate) return;
+        animations.push(el.animate(frames, {
+          duration: 410, easing: "cubic-bezier(.25,.7,.22,1)", fill: "both", ...options
+        }));
+      };
+      const ensureVisible = () => {
+        if (!selected) return;
+        const visibleTop = summary.getBoundingClientRect().top - headerBottom;
+        const visibleBottom = clip.getBoundingClientRect().bottom + (dock?.offsetHeight || 0) - innerHeight;
+        const offset = Math.min(visibleTop, Math.max(0, visibleBottom));
+        if (offset) window.scrollBy({top: offset, behavior: "instant"});
+      };
+
+      finishTransition = () => {
+        if (previous) {
+          previous.open = false;
+          previous.classList.remove("is-closing");
+          outgoing.inert = false;
+        }
+        if (selected) section.open = true;
+        animations.forEach((animation) => animation.cancel());
+        finishTransition = () => {};
+        queueUpdate();
+      };
+      if (selected) {
+        animate(clip, [{height: "0px"}, {height: height + "px"}]);
+        animate(body, [{opacity: 0, transform: "translateY(10px) scale(.95)"}, {opacity: 1, transform: "none"}]);
+        animate(body.querySelector(".service-art img"), [{transform: "scale(1.13)"}, {transform: "none"}], {duration: 490});
+        animate(section, [{opacity: 0, transform: "scale(.95, .35)"}, {opacity: 1, transform: "none"}], {pseudoElement: "::before"});
+        animate(summary, [{opacity: .75, transform: "scale(.45)"}, {opacity: 0, transform: "scale(1.7)"}], {pseudoElement: "::before", duration: 490});
+      }
+      if (outgoing) {
+        animate(outgoing, [{height: outgoingHeight + "px"}, {height: "0px"}]);
+        animate(previous, [{opacity: 1}, {opacity: 0}], {pseudoElement: "::before"});
+      }
+      const settle = finishTransition;
+      if (animations.length) {
+        Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+          if (finishTransition === settle) {
+            settle();
+            ensureVisible();
+          }
+        });
+      } else {
+        settle();
+        ensureVisible();
+      }
     });
   }
-  mobile.addEventListener("change", () => setLayout());
-  setLayout();
 }
 
 function onSwipe(frame, change) {

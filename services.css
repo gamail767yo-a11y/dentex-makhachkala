@@ -93,44 +93,20 @@
   .service[open] .service-art img {
     animation: reveal-service .45s ease-out;
   }
-  .service[open] .rates {
-    animation: animationIn .28s ease-out;
+  .service > summary::after {
+    transition: background-color .2s ease, border-color .2s ease;
   }
 }
-@media (min-width: 901px) {
-  .service-list.split {
-    border: 0;
-    padding-left: 51%;
-  }
-  .split .service:first-child {
-    border-top: 1px solid var(--rule);
-  }
-  .split .service-art {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 45%;
-    margin: 0;
-    aspect-ratio: auto;
-    border-radius: min(12vw, 190px) 0 0;
-  }
-  .split .service-art img {
-    position: absolute;
-    inset: 0;
-  }
-  .split .service[open] summary {
-    cursor: default;
-  }
-  .split .service summary::after {
-    width: 14px;
-    height: 14px;
-    border: 1px solid #a79588;
-    border-radius: 50%;
-    background: none;
-  }
-  .split .service[open] summary::after {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
+.service > summary::after {
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+}
+.service[open] > summary::after {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px #fffdfa;
 }
 /* Children's services */
 .pediatric {
@@ -616,3 +592,46 @@
 .rate-group .rates > div:not([hidden]) ~ div:not([hidden]) {
   border-top: 1px solid var(--rule);
 }
+
+/* Expanded service card */
+.service {
+  position: relative;
+  isolation: isolate;
+  overflow-anchor: none;
+}
+.service::before {
+  content: "";
+  position: absolute;
+  inset: 4px -10px;
+  z-index: -1;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff8ee, #f5e6d7);
+  box-shadow: 0 5px 15px #62381815, inset 0 0 0 1px #be805333;
+  opacity: 0;
+  transform-origin: center top;
+  pointer-events: none;
+}
+.service[open]::before { opacity: 1; }
+.service[open], .service[open] + .service { border-color: transparent; }
+.service > summary { position: relative; }
+.service[open]:not(.is-closing) > summary { font-weight: 650; }
+.service > summary::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  margin-top: -16px;
+  width: 33px;
+  height: 33px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.service.is-closing > summary::after {
+  background: none;
+  box-shadow: none;
+}
+.service-clip { overflow: clip; }
+.service-body { transform-origin: center top; }
+#prices .service .service-art { border-radius: 14px; }

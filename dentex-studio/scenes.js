@@ -53,7 +53,7 @@
         busy--
         if (active) {showFrame();fill()}
       }
-      img.src='sequence/'+String(i).padStart(2,'0')+'.webp'
+      img.src=new URL(String(i).padStart(2,'0')+'.webp',fallback.src).href
     }
   }
   function select(index,force=false){

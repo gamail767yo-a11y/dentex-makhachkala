@@ -1,503 +1,383 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="format-detection" content="telephone=no" />
-    <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#f9f6f0" />
-    <title>Dentex — стоматология в Махачкале, Акушинского, 190</title>
-    <meta
-      name="description"
-      content="Приём взрослых и детей в Dentex на проспекте Акушинского, 190 в Махачкале. Услуги, цены, врачи и запись по телефону."
-    />
-    <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="fonts.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="services.css?v=card3" />
-    <link rel="stylesheet" href="atmosphere.css" />
-    <link rel="stylesheet" href="middle-preview.css" />
-    <link rel="stylesheet" href="arrival-preview.css" />
-    <script defer src="app.js?v=card3"></script>
-  </head>
-  <body id="top">
-    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <symbol id="call" viewBox="0 0 24 24">
-        <path
-          d="M5 3h3l2.2 5-2.4 2.4a16 16 0 0 0 5.8 5.8l2.4-2.4 5 2.2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"
-        />
-      </symbol>
-      <symbol id="pin" viewBox="0 0 24 24">
-        <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 0 1 16 0Z" />
-        <circle cx="12" cy="10" r="2.8" />
-      </symbol>
-      <symbol id="time" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="M12 6.5V12l4 2" />
-      </symbol>
-      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
-    </svg>
-    <a class="skip" href="#main">К содержанию</a>
-    <header>
-      <div class="wrap head">
-        <a class="brand" href="#top" aria-label="Dentex, в начало">
-          <img src="mark.svg" alt="" />
-          Dentex
-        </a>
-
-        <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
-          <span></span>
-          <span></span>
-        </button>
-        <nav id="nav" aria-label="Разделы">
-          <a href="#prices">Услуги и цены</a>
-          <a href="#doctors">Врачи</a>
-          <a href="#clinic">Клиника</a>
-          <a href="#visit">Первый визит</a>
-          <a href="#reviews">Отзывы</a>
-          <a href="#faq">Вопросы</a>
-          <a href="#contacts">Контакты</a>
-        </nav>
-        <a class="head-phone" href="tel:+79287777700" aria-label="Позвонить в Dentex по номеру +7 928 777-77-00">
-          <svg aria-hidden="true"><use href="#call" /></svg>
-          <span>+7 (928) 777-77-00</span>
-        </a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dentex Studio — стоматология в Махачкале</title>
+  <meta property="og:title" content="Dentex Studio — стоматология в Махачкале">
+  <meta property="og:site_name" content="Dentex Studio">
+  <meta name="description" content="Стоматологическая клиника Dentex в Махачкале для взрослых и детей. Лечение зубов, профессиональная гигиена, ортодонтия, протезирование и имплантация. Запись по телефону и в WhatsApp.">
+  <meta name="theme-color" content="#f6f6fd">
+  <link rel="icon" type="image/svg+xml" href="dentex-studio/images/dentex.svg">
+  <link rel="preload" as="image" href="dentex-studio/images/tooth.webp" fetchpriority="high">
+  <link rel="preload" href="dentex-studio/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dentex-studio/fonts/cormorantgaramond-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="dentex-studio/fonts/fonts.css">
+  <link rel="stylesheet" href="dentex-studio/fonts/caveat.css">
+  <link rel="stylesheet" href="dentex-studio/lib/lenis.css">
+  <link rel="stylesheet" href="dentex-studio/style.css">
+  <script src="dentex-studio/lib/lenis.min.js" defer></script>
+  <script src="dentex-studio/app.js" defer></script>
+  <script src="dentex-studio/sculpture.js" defer></script>
+  <script src="dentex-studio/scenes.js" defer></script>
+  <link rel="stylesheet" href="dentex-studio/scenes.css">
+  <link rel="stylesheet" href="dentex-studio/tone.css">
+  <link rel="stylesheet" href="dentex-studio/reviews.css">
+  <script src="dentex-studio/reviews.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs><symbol id="i-logo" viewBox="0 0 49 46"><path d="M23.8 8C19.5 2 11.3.7 5.7 5.3-1.6 11.4.6 20.4 5 28c3.5 6 4 15.5 9 15.5 4.2 0 4.9-6.3 6.5-11.6 1.9-6.5 5.9-6.7 7.9 0 1.6 5.3 2.2 11.6 6.5 11.6 5 0 5.5-9.5 9-15.5 4.3-7.6 6.7-17.2-.9-23-4.4-3.4-11.5-3.3-16.2.7 4.6 5.8 9.8 6 13 6.2-3.1 2.5-10 3.2-16-3.9Z" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-6.3 11-7.6 12a.7.7 0 0 1-.8 0C10.3 21 4 15.2 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.4 2.5 8 2.2c.7-.1 1.2.3 1.5 1l1.4 4c.2.6 0 1.1-.5 1.5l-2 1.7c1.2 2.3 3 4.1 5.3 5.4l1.8-2.1a1.4 1.4 0 0 1 1.5-.4l3.9 1.4c.7.2 1.1.8 1 1.5l-.3 2.7a3.6 3.6 0 0 1-3.9 3.1C9.9 20.9 3.2 14.3 2.1 6.4A3.6 3.6 0 0 1 5.4 2.5Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7.5 3v4M16.5 3v4M3 10.5h18m-13 4h.3m3.55 0h.3m3.55 0h.3M8 17.6h.3m3.55 0h.3"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5.75-6.25 6.25 6.25 6.25"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5.75 6.25 6.25-6.25 6.25"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4.4 17.1a9.2 9.2 0 1 1 3 3L2.5 22Z"/><path d="M8 9.2c.6 3.4 2.9 5.8 6.5 6.6 1.3.2 2.4-.8 2.3-2l-2.7-1.3-1.1 1.1a7 7 0 0 1-2.8-2.7l1-1.2-1.2-2.6c-.9 0-2.1.6-2 2.1Z" fill="currentColor" stroke-width=".55"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m2.5 5 6-2.5 7 2.5 6-2.5V19l-6 2.5-7-2.5-6 2.5zm6-2.5V19m7-14v16.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol></defs>
+  </svg>
+  <header id="mast">
+    <div id="progress" aria-hidden="true"></div>
+    <div class="shell bar">
+      <a class="logo" href="#home" aria-label="Dentex, на главную"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg>Dentex</a>
+      <nav data-lenis-prevent aria-label="Навигация по сайту" id="main-nav">
+        <a href="#about">О клинике</a>
+        <a href="#services">Услуги</a>
+        <a href="#visit">Первый визит</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#questions">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="phone-link" href="tel:+79287777700" aria-label="Позвонить +7 928 777-77-00"><svg class="icon phone" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 (928) 777-77-00</span></a>
+      <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero" aria-roledescription="карусель" aria-label="Стоматология Dentex">
+      <div class="pin-wrap">
+      <div class="wash"></div>
+      <div class="brand-flash" aria-hidden="true">Dentex</div>
+      <div class="shell stage">
+        <div class="hero-copy">
+          <a class="location" href="#contacts"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg>Стоматология в Махачкале</a>
+          <h1 aria-live="polite" aria-atomic="true"><span><b>Улыбка</b></span> <span><b>начинается</b></span> <span><em>с заботы</em></span></h1>
+          <button class="cta" data-book=""><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg><span>Записаться на приём</span></button>
+        </div>
+        <div class="studio" aria-hidden="true">
+          <div class="aura"></div>
+          <div class="orbit"><i></i><i></i></div>
+          <div class="shadow"></div>
+          <div class="bubbles back"><i></i><i></i><i></i></div>
+          <div class="float">
+            <div class="sculpt">
+              <img src="dentex-studio/images/tooth.webp" class="model active" fetchpriority="high" alt="" draggable="false">
+              <img src="dentex-studio/images/implant.webp" class="model" fetchpriority="low" alt="" draggable="false">
+              <img src="dentex-studio/images/child.webp" class="model" fetchpriority="low" alt="" draggable="false">
+            </div>
+          </div>
+          <div class="bubbles fore"><i></i><i></i></div>
+        </div>
+        <div class="bottom">
+          <a class="scroll" href="#about"><i aria-hidden="true"></i>Листайте вниз</a>
+          <div class="slider">
+            <div class="track" aria-hidden="true"><span>01</span><i></i>03</div>
+            <button class="round" aria-label="Предыдущий слайд"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="round" aria-label="Следующий слайд"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
       </div>
-    </header>
-    <main id="main">
-      <section class="hero" aria-labelledby="headline">
-        <img
-          class="cover"
-          src="reception.webp"
-          width="1600"
-          height="2133"
-          fetchpriority="high"
-          alt="Стойка приёма Dentex с букетом пионов, креслами и подвесной люстрой"
-        />
-        <div class="lead">
-          <a class="location" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~42.972669%2C47.421872"
-             aria-label="Построить маршрут до Dentex, Махачкала, проспект Акушинского, 190">
-            <svg aria-hidden="true"><use href="#pin" /></svg>
-            Махачкала, Акушинского, 190
-          </a>
-          <h1 id="headline">Стоматология<br /><em>для всей семьи</em></h1>
-          <p class="intro">
-            Лечим зубы и исправляем прикус.<br />
-            <a href="#kids">Детский приём</a> в отдельном кабинете.
-          </p>
-          <div class="booking">
-            <a class="action" href="tel:+79287777700">
-              <svg aria-hidden="true"><use href="#call" /></svg>
-              <span>Позвонить<span class="long-label"> и записаться</span></span>
-            </a>
-            <a class="action price-link" href="prices.html">Все цены</a>
-          </div>
-          <p class="schedule">
-            <svg aria-hidden="true"><use href="#time" /></svg>
-            Пн–сб 8:00–20:00 · Вс 9:00–17:00
-          </p>
-        </div>
-      </section>
-      <div class="shortcuts" role="navigation" aria-label="Быстрые ссылки">
-        <a href="#kids">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 2.98Q14 4 12 7M8 10v1m8-1v1m-8 4q4 5 8 0"/></svg>
-          Детский приём
-          <svg aria-hidden="true"><use href="#out"/></svg>
-        </a>
-        <a href="#visit">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>
-          Первый визит
-          <svg aria-hidden="true"><use href="#out"/></svg>
-        </a>
-        <a href="#contacts">
-          <svg aria-hidden="true"><use href="#pin"/></svg>
-          Как добраться
-          <svg aria-hidden="true"><use href="#out"/></svg>
-        </a>
+    </div>
+    </section>
+    <section id="about" class="paper"><div class="about shell section">
+      <div class="portrait crop"><img src="dentex-studio/images/smile.webp" alt="Девушка улыбается на солнце" width="1122" height="1402" loading="lazy"></div>
+      <div class="about-body">
+        <p class="kicker" data-in>О клинике</p>
+        <h2 class="reader">В Dentex приходят всей семьёй. С первым молочным зубом, за ровной улыбкой и просто <em>на осмотр.</em></h2>
+        <p class="description" data-in>У нас принимают детские и взрослые стоматологи. Если не знаете, к кому записаться, расскажите администратору, что вас беспокоит. Он поможет выбрать врача.</p>
+        <a href="#visit" class="inline" data-in>Как проходит первый визит</a>
       </div>
-      <section id="prices" aria-labelledby="service-heading">
-        <div class="wrap">
-          <div class="service-title">
-            <h2 id="service-heading">Услуги и цены</h2>
-            <a class="line" href="prices.html">Все цены</a>
+    </div>
+    </section>
+    <section id="services" class="services section">
+      <div class="shell split">
+        <div class="service-intro">
+          <h2 data-in>Наши <em>услуги</em></h2>
+          <div class="crop instrument"><img loading="lazy" src="dentex-studio/images/mirror.webp" width="1536" height="1024" alt="Стоматологическое зеркало в руке врача"></div>
+        </div>
+        <div class="rows" data-in>
+          <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="true" aria-controls="service-0"><span>Лечение зубов</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="service-0" ><div><div class="prose"><p>Лечим кариес и каналы, восстанавливаем форму зуба после скола. На осмотре врач объяснит, какие варианты подойдут в вашем случае.</p><button class="inline calendar-link" data-book="1"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Записаться</button></div></div></div>
           </div>
-          <p class="service-note">Цены ориентировочные. Уточните стоимость при записи.</p>
-          <div class="price-finder">
-            <form action="prices.html" role="search" aria-label="Поиск в прайсе">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-              <input type="search" name="q" placeholder="Найти услугу в прайсе" aria-label="Название услуги" maxlength="90" />
-              <button type="submit">Найти</button>
-            </form>
-            <div class="suggestions">
-              <a href="prices.html?q=кариес">Кариес</a>
-              <a href="prices.html?q=чистка">Чистка</a>
-              <a href="prices.html?q=брекеты">Брекеты</a>
-            </div>
+          <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="service-1"><span>Гигиена и отбеливание</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="service-1" inert><div><div class="prose"><p>Удаляем налёт и зубной камень. Если хочется изменить оттенок эмали, можно обсудить с врачом способы отбеливания.</p><button class="inline calendar-link" data-book="2"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Записаться</button></div></div></div>
           </div>
-          <div class="service-list">
-            <details name="dentex-services" class="service treatment">
-              <summary>Лечение зубов</summary>
-              <div class="service-body">
-                <figure class="service-art">
-                  <img src="treatment.webp" alt="" loading="lazy" width="1536" height="1024" />
-                  <figcaption>Иллюстрация</figcaption>
-                </figure>
-                <dl class="rates">
-                  <div>
-                    <dt>Лечение среднего кариеса</dt>
-                    <dd>1 600 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Лечение глубокого кариеса</dt>
-                    <dd>2 000 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Эстетическая реставрация</dt>
-                    <dd>3 000 ₽</dd>
-                  </div>
-                </dl>
-                <a class="action" href="tel:+79287777700" data-book="Лечение зубов"
-                   aria-label="Записаться по телефону. Лечение зубов">Позвонить</a>
-              </div>
-            </details>
-            <details name="dentex-services" class="service hygiene">
-              <summary>Гигиена и отбеливание</summary>
-              <div class="service-body">
-                <figure class="service-art">
-                  <img src="hygiene.webp" alt="" loading="lazy" width="1536" height="1024" />
-                  <figcaption>Иллюстрация</figcaption>
-                </figure>
-                <dl class="rates">
-                  <div>
-                    <dt>Глубокая чистка зубного камня</dt>
-                    <dd>3 500–4 000 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Световое отбеливание</dt>
-                    <dd>5 000 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Химическое отбеливание</dt>
-                    <dd>3 000 ₽</dd>
-                  </div>
-                </dl>
-                <a class="action" href="tel:+79287777700" data-book="Гигиена и отбеливание"
-                   aria-label="Записаться по телефону. Гигиена и отбеливание">Позвонить</a>
-              </div>
-            </details>
-            <details name="dentex-services" class="service implant">
-              <summary>Удаление и имплантация</summary>
-              <div class="service-body">
-                <figure class="service-art">
-                  <img src="implant.webp" alt="" loading="lazy" width="1536" height="1024" />
-                  <figcaption>Иллюстрация</figcaption>
-                </figure>
-                <dl class="rates">
-                  <div>
-                    <dt>Удаление зуба</dt>
-                    <dd>800 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Сложное удаление</dt>
-                    <dd>1 200–1 500 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Установка импланта</dt>
-                    <dd><a href="tel:+79287777700" aria-label="Установка импланта. Уточнить стоимость по телефону">Уточнить</a></dd>
-                  </div>
-                </dl>
-                <a class="action" href="tel:+79287777700" data-book="Удаление и имплантация"
-                   aria-label="Записаться по телефону. Удаление и имплантация">Позвонить</a>
-              </div>
-            </details>
-            <details name="dentex-services" class="service crowns">
-              <summary>Коронки и протезы</summary>
-              <div class="service-body">
-                <figure class="service-art">
-                  <img src="crowns.webp" alt="" loading="lazy" width="1536" height="1024" />
-                  <figcaption>Иллюстрация</figcaption>
-                </figure>
-                <dl class="rates">
-                  <div>
-                    <dt>Металлокерамическая коронка</dt>
-                    <dd>3 000–4 000 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Съёмный пластмассовый протез</dt>
-                    <dd>8 000 ₽</dd>
-                  </div>
-                  <div>
-                    <dt>Бюгельный протез</dt>
-                    <dd>15 000–20 000 ₽</dd>
-                  </div>
-                </dl>
-                <a class="action" href="tel:+79287777700" data-book="Коронки и протезы"
-                   aria-label="Записаться по телефону. Коронки и протезы">Позвонить</a>
-              </div>
-            </details>
-            <details name="dentex-services" class="service braces">
-              <summary>Исправление прикуса</summary>
-              <div class="service-body">
-                <figure class="service-art">
-                  <img src="braces.webp" alt="" loading="lazy" width="1536" height="1024" />
-                  <figcaption>Иллюстрация</figcaption>
-                </figure>
-                <dl class="rates">
-                  <div>
-                    <dt>Брекет-система</dt>
-                    <dd><a href="tel:+79287777700" aria-label="Брекет-система. Уточнить стоимость по телефону">Уточнить</a></dd>
-                  </div>
-                  <div>
-                    <dt>Полный курс лечения на обеих челюстях</dt>
-                    <dd><a href="tel:+79287777700" aria-label="Полный курс лечения на обеих челюстях. Уточнить стоимость по телефону">Уточнить</a></dd>
-                  </div>
-                </dl>
-                <a class="action" href="tel:+79287777700" data-book="Исправление прикуса"
-                   aria-label="Записаться по телефону. Исправление прикуса">Позвонить</a>
-              </div>
-            </details>
+          <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="service-2"><span>Детская стоматология</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="service-2" inert><div><div class="prose"><p>Знакомим ребёнка с кабинетом, осматриваем и лечим молочные зубы. Родители могут быть рядом и задать врачу вопросы об уходе.</p><a href="#kids" class="inline learn">О детском приёме</a><button class="inline calendar-link" data-book="3"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Записаться</button></div></div></div>
+          </div>
+          <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="service-3"><span>Исправление прикуса</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="service-3" inert><div><div class="prose"><p>Ортодонт оценит положение зубов и расскажет, как проходит лечение на брекетах, сколько оно может занять и как часто нужны визиты.</p><button class="inline calendar-link" data-book="4"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Записаться</button></div></div></div>
+          </div>
+          <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="service-4"><span>Имплантация и протезирование</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="service-4" inert><div><div class="prose"><p>Если нужно восстановить один зуб или несколько, хирург и ортопед обсудят с вами установку имплантатов, коронок и другие варианты протезирования.</p><a href="#implant" class="inline learn">Посмотреть модель</a><button class="inline calendar-link" data-book="5"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Записаться</button></div></div></div>
+          </div>
+          <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="service-5"><span>Хирургия</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="service-5" inert><div><div class="prose"><p>Консультации хирурга, удаление зубов, в том числе зубов мудрости. На приёме можно узнать, как проходит процедура и что учесть после неё.</p><button class="inline calendar-link" data-book="6"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Записаться</button></div></div></div>
           </div>
         </div>
-        <article class="pediatric" id="kids">
-          <div class="wrap">
-            <div class="child-body">
-              <h3>Детская <em>стоматология</em></h3>
-              <p>При записи назовите возраст ребёнка. Администратор поможет выбрать врача и время приёма.</p>
-              <dl class="rates">
-                <div>
-                  <dt>Лечение молочных зубов</dt>
-                  <dd>1 500–2 000 ₽</dd>
-                </div>
-                <div>
-                  <dt>Удаление молочного зуба</dt>
-                  <dd>400–500 ₽</dd>
-                </div>
-                <div>
-                  <dt>Удаление сформированного зуба</dt>
-                  <dd>800 ₽</dd>
-                </div>
-              </dl>
-              <div class="child-actions">
-                <a class="action" href="tel:+79287777700" data-book="Детская стоматология">Записать ребёнка</a>
-                <a class="line" href="prices.html?audience=child">Цены для детей</a>
-              </div>
-            </div>
-            <figure class="service-art">
-              <img src="kids.webp" alt="" loading="lazy" width="1536" height="1024" />
-              <figcaption>Иллюстрация</figcaption>
-            </figure>
-          </div>
-        </article>
-      </section>
-      <section id="doctors" class="guide-warm" aria-labelledby="doctor-heading">
-        <div class="wrap doctor-guide">
-          <div>
-            <h2 id="doctor-heading">Как выбрать врача</h2>
-            <p>Расскажите администратору, что вас беспокоит. Если записываете ребёнка, назовите его возраст. Администратор подскажет, к кому обратиться.</p>
-          </div>
-          <a class="line" href="tel:+79287777700">
-            <svg aria-hidden="true"><use href="#call" /></svg>
-            Позвонить в клинику
-          </a>
-        </div>
-      </section>
-
-      <section id="clinic" class="wrap">
-        <div class="clinic-track">
-          <div class="clinic-scene">
-            <h2>Внутри клиники</h2>
-            <div class="photos" id="interiors" role="region" aria-label="Фотографии клиники">
-              <figure>
-                <img loading="lazy" src="stairs.webp" alt="Светлая лестница с подсветкой и растениями у входа" />
-                <figcaption>Лестница в холле</figcaption>
-              </figure>
-              <figure>
-                <img loading="lazy" src="waiting.webp" alt="Кресла у стеклянных дверей кабинетов" />
-                <figcaption>Зона ожидания</figcaption>
-              </figure>
-              <figure>
-                <img loading="lazy" src="arch.webp" alt="Арочное зеркало и окно рядом с лестницей" />
-                <figcaption>Холл у лестницы</figcaption>
-              </figure>
-            </div>
-            <div class="clinic-steps" role="group" aria-label="Выбрать фото клиники" hidden>
-              <button type="button" aria-controls="interiors">Лестница</button>
-              <button type="button" aria-controls="interiors">Зона ожидания</button>
-              <button type="button" aria-controls="interiors">Холл</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="visit" aria-labelledby="visit-heading">
-        <div class="wrap">
-          <h2 id="visit-heading">Первый визит</h2>
-          <ol class="visit-steps" role="list">
-            <li>
-              <h3>Выберите время</h3>
-              <p>
-                Позвоните в клинику. Скажите, что вас беспокоит и кому нужен приём. Если записываете
-                ребёнка, назовите его возраст.
-              </p>
-            </li>
-            <li>
-              <h3>Подготовьтесь к осмотру</h3>
-              <p>
-                Уточните, какие документы взять с собой. Если у вас уже есть снимки зубов, спросите,
-                пригодятся ли они врачу.
-              </p>
-            </li>
-            <li>
-              <h3>Обсудите план лечения</h3>
-              <p>
-                На приёме спросите о вариантах лечения, количестве визитов и стоимости каждого этапа.
-                Уточните, что входит в цену.
-              </p>
-            </li>
-          </ol>
-          <div class="visit-actions">
-            <a class="action" href="tel:+79287777700">
-              <svg aria-hidden="true"><use href="#call" /></svg>
-              Позвонить и записаться
-            </a>
-            <a class="line" href="#contacts">
-              <svg aria-hidden="true"><use href="#pin" /></svg>
-              Как найти вход
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="reviews" aria-labelledby="reviews-title">
-        <div class="wrap">
-          <h2 id="reviews-title">Отзывы <em>пациентов</em></h2>
-          <div class="review-stage">
-            <svg class="quote-mark" viewBox="0 0 68 48" aria-hidden="true">
-              <path d="M28 1C10 5 1 18 1 32a13 13 0 1 0 14-12c2-7 7-11 15-15ZM64 1C46 5 37 18 37 32a13 13 0 1 0 14-12c2-7 7-11 15-15Z"/>
-            </svg>
-            <div class="quotes" id="patient-quotes" aria-live="polite" aria-atomic="true">
-              <figure>
-                <blockquote>«Моя дочка доверилась только этому врачу»</blockquote>
-                <figcaption><span aria-hidden="true">ЛВ</span>Лиана Валиева</figcaption>
-              </figure>
-              <figure>
-                <blockquote>«Очень вежливый и внимательный персонал»</blockquote>
-                <figcaption><span aria-hidden="true">АМ</span>Абдулгалим Магомедов</figcaption>
-              </figure>
-              <figure>
-                <blockquote>«Успокоит, объяснит все доступно»</blockquote>
-                <figcaption><span aria-hidden="true">ДА</span>Даит Абдуллаев</figcaption>
-              </figure>
-              <figure>
-                <blockquote>«Рукият Алиасхабовна прекрасный врач»</blockquote>
-                <figcaption><span aria-hidden="true">СА</span>Саида Ашурбекова</figcaption>
-              </figure>
-            </div>
-            <div class="review-controls" hidden>
-              <button type="button" aria-label="Предыдущий отзыв" aria-controls="patient-quotes">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
-              </button>
-              <span class="review-position" aria-hidden="true"></span>
-              <button type="button" aria-label="Следующий отзыв" aria-controls="patient-quotes">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
-              </button>
-            </div>
-          </div>
-          <a class="line" href="https://yandex.ru/medicine/clinic/denteks_179656156404#:~:text=Все%20отзывы">
-            Читать все отзывы
-            <svg aria-hidden="true"><use href="#out" /></svg>
-          </a>
-        </div>
-      </section>
-
-      <section id="faq" class="wrap columns">
-        <h2>Частые вопросы</h2>
-        <div class="list">
-          <details>
-            <summary>Можно ли записать ребёнка?</summary>
-            <p>Да, у нас есть отдельный детский кабинет. При записи назовите возраст ребёнка.</p>
-          </details>
-          <details>
-            <summary>Сколько стоит консультация?</summary>
-            <p>Стоимость консультации подскажет администратор при записи.</p>
-          </details>
-          <details>
-            <summary>Можно ли оплатить картой?</summary>
-            <p>Да, мы принимаем банковские карты.</p>
-          </details>
-          <details>
-            <summary>Как перенести приём?</summary>
-            <p>Позвоните нам по номеру <a href="tel:+79287777700">+7 (928) 777-77-00</a>. Подберём другое удобное время.</p>
-          </details>
-          <details>
-            <summary>Клиника работает по воскресеньям?</summary>
-            <p>Да, по воскресеньям мы работаем с 9:00 до 17:00.</p>
-          </details>
-        </div>
-      </section>
-
-      <section id="contacts" aria-labelledby="arrival-heading">
-        <div class="wrap">
-          <div class="arrival-title">
-            <div>
-              <h2 id="arrival-heading">Как добраться</h2>
-              <address>Махачкала, проспект Али-Гаджи Акушинского, 190</address>
-            </div>
-            <a class="action route-action" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~42.972669%2C47.421872">
-              <svg aria-hidden="true"><use href="#pin" /></svg>
-              Построить маршрут
-              <svg aria-hidden="true"><use href="#out" /></svg>
-            </a>
-          </div>
-          <div class="route-view arrival-view">
-            <figure class="arrival-facade">
-              <img class="facade" loading="lazy" src="front.webp" width="1448" height="1086"
-                alt="Фасад дома на Акушинского, 190 с бирюзовой вывеской «Дентекс» над аптекой" />
-              <figcaption><span>Ориентир</span> Бирюзовая вывеска «Дентекс» над аптекой.</figcaption>
-            </figure>
-            <div class="arrival-map">
-              <div class="map">
-                <a class="map-link" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~42.972669%2C47.421872"
-                  aria-label="Маршрут в Яндекс Картах до Dentex на Акушинского, 190">
-                  <img loading="lazy" src="map.svg" alt="" />
-                  <span class="place school">Школа № 26</span>
-                  <span class="place park">Сквер Шахидов</span>
-                  <span class="place kindergarten">Детский сад № 86</span>
-                  <span class="map-pin">Dentex</span>
-                </a>
-                <a class="map-credit" href="https://www.openstreetmap.org/copyright">© Участники OpenStreetMap</a>
-              </div>
-              <p>Карта района <span>Акушинского, 190</span></p>
-            </div>
-          </div>
-          <div class="contact-info">
-            <dl>
-              <div>
-                <dt>Понедельник — суббота</dt>
-                <dd>8:00–20:00</dd>
-              </div>
-              <div>
-                <dt>Воскресенье</dt>
-                <dd>9:00–17:00</dd>
-              </div>
-            </dl>
-            <a class="phone" href="tel:+79287777700">
-              <svg aria-hidden="true"><use href="#call" /></svg>
-              +7 (928) 777-77-00
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="dark">
-      <div class="wrap row">
-        <span>Dentex</span>
-        <small>Имеются противопоказания. Необходима консультация специалиста.</small>
-        <a href="#top">Наверх ↑</a>
       </div>
-    </footer>
-    <aside class="dock" aria-label="Связаться с клиникой" hidden>
-      <a href="tel:+79287777700">Позвонить</a>
-    </aside>
+    </section>
+    <section class="implant" id="implant" aria-labelledby="implant-title">
+      <div class="implant-stage">
+        <div class="shell assembly">
+          <h2 id="implant-title">Зуб на<br> <em>имплантате</em></h2>
+          <div class="exhibit">
+            <div class="axis" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img class="base-frame" src="dentex-studio/sequence/00.webp" width="840" height="1050" loading="lazy" alt="Имплантат, соединительный элемент и зубная коронка">
+            <canvas width="840" height="1050" class="sequence" aria-hidden="true"></canvas>
+          </div>
+          <div class="explanation">
+            <div class="part-labels" role="group" aria-label="Части конструкции">
+              <button aria-pressed="true" aria-controls="p-implant">Имплантат</button>
+              <button aria-pressed="false" aria-controls="p-connector">Абатмент</button>
+              <button aria-pressed="false" aria-controls="p-crown">Коронка</button>
+            </div>
+            <div class="part-notes">
+              <p id="p-implant" class="current">Искусственный корень зуба. Хирург устанавливает его в челюстную кость, чтобы создать опору для коронки.</p>
+              <p id="p-connector">Небольшая деталь, которая соединяет имплантат с коронкой. Врач подбирает её с учётом положения будущего зуба.</p>
+              <p id="p-crown">Видимая часть зуба. Её форму и оттенок подбирают так, чтобы она сочеталась с соседними зубами.</p>
+            </div>
+            <button class="cta" data-book="5"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Обсудить имплантацию</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="kids" class="kids" aria-labelledby="kids-title">
+      <div class="kids-inner shell">
+        <div class="kids-copy">
+          <h2 id="kids-title" data-in>Детский<br> <em>приём</em></h2>
+          <p class="description" data-in>Пусть первый визит начнётся с любопытства. Что отражается в маленьком зеркале? Как поднимается кресло? Ребёнку можно освоиться, задать вопросы и познакомиться с врачом в своём темпе.</p>
+          <button class="cta" data-book="3" data-in><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Записать ребёнка</button>
+        </div>
+        <div class="sky">
+          <img src="dentex-studio/images/wonder.webp" alt="Девочка с интересом смотрит на бабочку" loading="lazy" width="1536" height="1024">
+          <div class="flight" aria-hidden="true">
+            <svg viewBox="0 0 1000 660" preserveAspectRatio="none"><path class="trail" d="M-750 533 C-540 55 -300 710 -200 310 C-180 115 -420 182 -330 299 C-250 430 -15 138 30 72 C126 -53 444 32 136 222" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 9" /></svg>
+            <div class="butterfly"><span class="left"></span><span class="right"></span><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="visit" class="visit section">
+      <div class="shell">
+        <h2 data-in>Ваш первый <em>визит</em></h2>
+        <div class="journey">
+          <div class="canvas-wrap" aria-hidden="true"><canvas id="particles"></canvas></div>
+          <div class="steps">
+            <article><h3>Знакомство</h3><p>Расскажите врачу, что вас беспокоит и какого результата вы ждёте. Если раньше у вас был непростой опыт лечения, об этом тоже можно поговорить.</p></article>
+            <article><h3>Осмотр</h3><p>Врач осмотрит зубы и дёсны, ответит на вопросы. Если для уточнения диагноза понадобится снимок, объяснит, что важно на нём увидеть.</p></article>
+            <article><h3>План лечения</h3><p>Вместе с врачом вы обсудите варианты, сроки и стоимость. Узнаете, с чего лучше начать и какие процедуры можно запланировать на потом.</p><button class="cta" data-book="0"><svg class="icon calendar" aria-hidden="true"><use href="#i-calendar"/></svg><span>Записаться на приём</span></button></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="reviews" aria-labelledby="reviews-title" aria-roledescription="Карусель">
+      <div class="voices">
+        <div class="shell review-layout">
+          <h2 id="reviews-title" data-in>Отзывы<br> <em>пациентов</em></h2>
+          <div class="letters" role="group" aria-label="Цитаты из отзывов пациентов">
+            <article class="letter" aria-label="Отзыв 1 из 5. Патима Абдуллаева">
+              <div class="post-head" aria-hidden="true">
+                <div class="post-brand"><svg viewBox="0 0 49 46"><use href="#i-logo"/></svg>Dentex</div>
+                <div class="postage">
+                  <i></i>
+                  <svg class="postmark" viewBox="0 0 232 120">
+                    <defs><path id="post-0" d="M124 59a43 43 0 0 1 86 0"/></defs>
+                    <g fill="none" stroke="currentColor"><path d="M1 49q14-10 34-3t35-1 36 1 21 3M1 61q14-10 34-3t35-1 36 1 21 3M1 73q14-10 34-3t35-1 36 1 21 3" stroke-width="2.6"/>
+                    <circle cx="167" cy="59" r="55.5" stroke-width="2.4"/><circle cx="167" cy="59" r="51"/><path d="M116 45H218M116 74H218M128 45a41 41 0 0 1 78 0M128 74a41 41 0 0 0 78 0" stroke-width="1.8"/></g>
+                    <text><textPath href="#post-0" startOffset="50%">МАХАЧКАЛА</textPath></text>
+                    <text x="167" y="65" class="ink-date">29.05.2025</text>
+                    <text x="167" y="94">DENTEX</text>
+                  </svg>
+                </div>
+              </div>
+              <blockquote cite="https://yandex.ru/maps/org/dentex/49300549160/reviews/">«Вылечить все зубы и&nbsp;остаться друзьями&nbsp;— это&nbsp;не&nbsp;каждый доктор может»</blockquote>
+              <div class="post-credit">
+                <div><strong>Патима Абдуллаева</strong><time datetime="2025-05-29">29 мая 2025</time></div>
+                <a href="https://yandex.ru/maps/org/dentex/49300549160/reviews/#:~:text=%D0%92%D1%8B%D0%BB%D0%B5%D1%87%D0%B8%D1%82%D1%8C%20%D0%B2%D1%81%D0%B5%20%D0%B7%D1%83%D0%B1%D1%8B%20%D0%B8%20%D0%BE%D1%81%D1%82%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B4%D1%80%D1%83%D0%B7%D1%8C%D1%8F%D0%BC%D0%B8" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              </div>
+            </article>
+            <article class="letter" aria-label="Отзыв 2 из 5. Лиана Амирова" inert>
+              <div class="post-head" aria-hidden="true">
+                <div class="post-brand"><svg viewBox="0 0 49 46"><use href="#i-logo"/></svg>Dentex</div>
+                <div class="postage">
+                  <i></i>
+                  <svg class="postmark" viewBox="0 0 232 120">
+                    <defs><path id="post-1" d="M124 59a43 43 0 0 1 86 0"/></defs>
+                    <g fill="none" stroke="currentColor"><path d="M1 49q14-10 34-3t35-1 36 1 21 3M1 61q14-10 34-3t35-1 36 1 21 3M1 73q14-10 34-3t35-1 36 1 21 3" stroke-width="2.6"/>
+                    <circle cx="167" cy="59" r="55.5" stroke-width="2.4"/><circle cx="167" cy="59" r="51"/><path d="M116 45H218M116 74H218M128 45a41 41 0 0 1 78 0M128 74a41 41 0 0 0 78 0" stroke-width="1.8"/></g>
+                    <text><textPath href="#post-1" startOffset="50%">МАХАЧКАЛА</textPath></text>
+                    <text x="167" y="65" class="ink-date">04.09.2024</text>
+                    <text x="167" y="94">DENTEX</text>
+                  </svg>
+                </div>
+              </div>
+              <blockquote cite="https://yandex.ru/maps/org/dentex/49300549160/reviews/">«Лечила зубы у&nbsp;Хамзата Магомедовича, очень довольна…»</blockquote>
+              <div class="post-credit">
+                <div><strong>Лиана Амирова</strong><time datetime="2024-09-04">4 сентября 2024</time></div>
+                <a href="https://yandex.ru/maps/org/dentex/49300549160/reviews/#:~:text=%D0%9B%D0%B5%D1%87%D0%B8%D0%BB%D0%B0%20%D0%B7%D1%83%D0%B1%D1%8B%20%D1%83%20%D0%A5%D0%B0%D0%BC%D0%B7%D0%B0%D1%82%D0%B0%20%D0%9C%D0%B0%D0%B3%D0%BE%D0%BC%D0%B5%D0%B4%D0%BE%D0%B2%D0%B8%D1%87%D0%B0" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              </div>
+            </article>
+            <article class="letter" aria-label="Отзыв 3 из 5. Мак" inert>
+              <div class="post-head" aria-hidden="true">
+                <div class="post-brand"><svg viewBox="0 0 49 46"><use href="#i-logo"/></svg>Dentex</div>
+                <div class="postage">
+                  <i></i>
+                  <svg class="postmark" viewBox="0 0 232 120">
+                    <defs><path id="post-2" d="M124 59a43 43 0 0 1 86 0"/></defs>
+                    <g fill="none" stroke="currentColor"><path d="M1 49q14-10 34-3t35-1 36 1 21 3M1 61q14-10 34-3t35-1 36 1 21 3M1 73q14-10 34-3t35-1 36 1 21 3" stroke-width="2.6"/>
+                    <circle cx="167" cy="59" r="55.5" stroke-width="2.4"/><circle cx="167" cy="59" r="51"/><path d="M116 45H218M116 74H218M128 45a41 41 0 0 1 78 0M128 74a41 41 0 0 0 78 0" stroke-width="1.8"/></g>
+                    <text><textPath href="#post-2" startOffset="50%">МАХАЧКАЛА</textPath></text>
+                    <text x="167" y="65" class="ink-date">09.07.2024</text>
+                    <text x="167" y="94">DENTEX</text>
+                  </svg>
+                </div>
+              </div>
+              <blockquote cite="https://yandex.ru/maps/org/dentex/49300549160/reviews/">«У моего младшего пропала дентофобия после похода к&nbsp;доктору Рукият»</blockquote>
+              <div class="post-credit">
+                <div><strong>Мак</strong><time datetime="2024-07-09">9 июля 2024</time></div>
+                <a href="https://yandex.ru/maps/org/dentex/49300549160/reviews/#:~:text=%D0%A3%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BC%D0%BB%D0%B0%D0%B4%D1%88%D0%B5%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BF%D0%B0%D0%BB%D0%B0%20%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D1%84%D0%BE%D0%B1%D0%B8%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B4%D0%B0%20%D0%BA%20%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%D1%83%20%D0%A0%D1%83%D0%BA%D0%B8%D1%8F%D1%82" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              </div>
+            </article>
+            <article class="letter" aria-label="Отзыв 4 из 5. Сайбат Т." inert>
+              <div class="post-head" aria-hidden="true">
+                <div class="post-brand"><svg viewBox="0 0 49 46"><use href="#i-logo"/></svg>Dentex</div>
+                <div class="postage">
+                  <i></i>
+                  <svg class="postmark" viewBox="0 0 232 120">
+                    <defs><path id="post-3" d="M124 59a43 43 0 0 1 86 0"/></defs>
+                    <g fill="none" stroke="currentColor"><path d="M1 49q14-10 34-3t35-1 36 1 21 3M1 61q14-10 34-3t35-1 36 1 21 3M1 73q14-10 34-3t35-1 36 1 21 3" stroke-width="2.6"/>
+                    <circle cx="167" cy="59" r="55.5" stroke-width="2.4"/><circle cx="167" cy="59" r="51"/><path d="M116 45H218M116 74H218M128 45a41 41 0 0 1 78 0M128 74a41 41 0 0 0 78 0" stroke-width="1.8"/></g>
+                    <text><textPath href="#post-3" startOffset="50%">МАХАЧКАЛА</textPath></text>
+                    <text x="167" y="65" class="ink-date">29.03.2023</text>
+                    <text x="167" y="94">DENTEX</text>
+                  </svg>
+                </div>
+              </div>
+              <blockquote cite="https://yandex.ru/maps/org/dentex/49300549160/reviews/">«Каждое лето, приезжая в&nbsp;отпуск, иду на&nbsp;осмотр всей полости рта»</blockquote>
+              <div class="post-credit">
+                <div><strong>Сайбат Т.</strong><time datetime="2023-03-29">29 марта 2023</time></div>
+                <a href="https://yandex.ru/maps/org/dentex/49300549160/reviews/#:~:text=%D0%9A%D0%B0%D0%B6%D0%B4%D0%BE%D0%B5%20%D0%BB%D0%B5%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D0%B5%D0%B7%D0%B6%D0%B0%D1%8F%20%D0%B2%20%D0%BE%D1%82%D0%BF%D1%83%D1%81%D0%BA" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              </div>
+            </article>
+            <article class="letter" aria-label="Отзыв 5 из 5. Патима А." inert>
+              <div class="post-head" aria-hidden="true">
+                <div class="post-brand"><svg viewBox="0 0 49 46"><use href="#i-logo"/></svg>Dentex</div>
+                <div class="postage">
+                  <i></i>
+                  <svg class="postmark" viewBox="0 0 232 120">
+                    <defs><path id="post-4" d="M124 59a43 43 0 0 1 86 0"/></defs>
+                    <g fill="none" stroke="currentColor"><path d="M1 49q14-10 34-3t35-1 36 1 21 3M1 61q14-10 34-3t35-1 36 1 21 3M1 73q14-10 34-3t35-1 36 1 21 3" stroke-width="2.6"/>
+                    <circle cx="167" cy="59" r="55.5" stroke-width="2.4"/><circle cx="167" cy="59" r="51"/><path d="M116 45H218M116 74H218M128 45a41 41 0 0 1 78 0M128 74a41 41 0 0 0 78 0" stroke-width="1.8"/></g>
+                    <text><textPath href="#post-4" startOffset="50%">МАХАЧКАЛА</textPath></text>
+                    <text x="167" y="65" class="ink-date">25.07.2024</text>
+                    <text x="167" y="94">DENTEX</text>
+                  </svg>
+                </div>
+              </div>
+              <blockquote cite="https://yandex.ru/maps/org/dentex/49300549160/reviews/">«Всей семьёй ходим лечить зубы в&nbsp;Дентекс!»</blockquote>
+              <div class="post-credit">
+                <div><strong>Патима А.</strong><time datetime="2024-07-25">25 июля 2024</time></div>
+                <a href="https://yandex.ru/maps/org/dentex/49300549160/reviews/#:~:text=%D0%92%D1%81%D0%B5%D0%B9%20%D1%81%D0%B5%D0%BC%D1%8C%D1%91%D0%B9%20%D1%85%D0%BE%D0%B4%D0%B8%D0%BC%20%D0%BB%D0%B5%D1%87%D0%B8%D1%82%D1%8C%20%D0%B7%D1%83%D0%B1%D1%8B%20%D0%B2%20%D0%94%D0%B5%D0%BD%D1%82%D0%B5%D0%BA%D1%81%21" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              </div>
+            </article>
+          </div>
+          <div class="voice-nav">
+            <button type="button" class="round" aria-label="Предыдущий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <div class="letter-number"><span>01</span><i></i>05</div>
+            <button type="button" class="round" aria-label="Следующий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            <span class="review-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section questions shell split" id="questions">
+      <h2 data-in>Частые <br><em>вопросы</em></h2>
+      <div class="rows" data-in>
+        <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="answer-0"><span>Как записаться на приём?</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="answer-0" inert><div><div class="prose"><p>Позвоните по номеру <a href="tel:+79287777700">+7 (928) 777-77-00</a> или <button class="inline" data-book>напишите в WhatsApp</button>. Скажите, к какому врачу хотите попасть и когда вам удобно. Администратор уточнит свободное время и подтвердит запись.</p></div></div></div>
+          </div>
+        <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="answer-1"><span>Сколько будет стоить лечение?</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="answer-1" inert><div><div class="prose"><p>Цену отдельной услуги можно уточнить у администратора. Итоговая стоимость зависит от объёма работы и материалов. На консультации попросите врача сравнить варианты и расписать расходы по этапам.</p></div></div></div>
+          </div>
+        <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="answer-2"><span>Что взять с собой на первый визит?</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="answer-2" inert><div><div class="prose"><p>Возьмите паспорт, а если у вас есть снимки зубов и выписки о прошлом лечении, захватите и их. При записи ребёнка уточните у администратора, какие документы понадобятся.</p></div></div></div>
+          </div>
+        <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="answer-3"><span>Как подготовить ребёнка к знакомству с врачом?</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="answer-3" inert><div><div class="prose"><p>Расскажите простыми словами, как устроен кабинет и зачем врач смотрит зубы. Дома можно поиграть в осмотр с любимой игрушкой, а потом взять её с собой.</p></div></div></div>
+          </div>
+        <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="answer-4"><span>Что делать, если я боюсь лечения?</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="answer-4" inert><div><div class="prose"><p>Скажите об этом при записи. На приёме расскажите врачу, что именно вас беспокоит. Можно заранее договориться о знаке рукой, если понадобится пауза.</p></div></div></div>
+          </div>
+        <div class="row">
+            <h3><button type="button" class="opener" aria-expanded="false" aria-controls="answer-5"><span>Как перенести запись?</span><i aria-hidden="true"></i></button></h3>
+            <div class="answer" id="answer-5" inert><div><div class="prose"><p>Позвоните в клинику или напишите в тот же чат, где договаривались о визите. Назовите дату и время приёма, чтобы администратор мог подобрать другое окно.</p></div></div></div>
+          </div>
+      </div>
+    </section>
+    <section id="contacts" class="contacts">
+      <div class="shell">
+        <h2 data-in>До встречи <em>в Dentex</em></h2>
+        <div class="contact-grid" data-in>
+          <div><h3>Запись на приём</h3>
+            <a href="tel:+79287777700">+7 (928) 777-77-00</a>
+            <button class="inline" data-book>Написать в WhatsApp</button></div>
+          <div><h3>Адрес клиники</h3>
+            <p>Махачкала, проспект<br>Али-Гаджи Акушинского, 220</p>
+            <a class="inline" href="https://yandex.ru/maps/org/dentex/49300549160/" rel="noopener" target="_blank">Открыть в Яндекс Картах</a></div>
+          <div><h3>Часы работы</h3>
+            <div class="hours"><span>Пн – Сб</span> <span>08:00 – 20:00</span><span>Вс</span> <span>09:00 – 17:00</span></div></div>
+        </div>
+        <div class="end-mark" aria-hidden="true"><span>D</span><span>e</span><span>n</span><span>t</span><span>e</span><span>x</span></div>
+        <footer>
+          <small>© Dentex</small>
+          <small>Имеются противопоказания. Необходима консультация специалиста.</small>
+          <a href="#home">Наверх</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="booking" data-lenis-prevent aria-labelledby="book-title">
+    <div class="dialog-body">
+      <button type="button" aria-label="Закрыть" class="round close"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <h2 id="book-title">Запись <em>на приём</em></h2>
+      <p>Позвоните или отправьте сообщение в WhatsApp. Администратор согласует с вами дату и время.</p>
+      <label for="topic">Что вас интересует?</label>
+      <div class="select-wrap"><select id="topic">
+        <option>Консультация</option>
+        <option>Лечение зубов</option>
+        <option>Гигиена и отбеливание</option>
+        <option>Детская стоматология</option>
+        <option>Исправление прикуса</option>
+        <option>Имплантация и протезирование</option>
+        <option>Хирургия</option>
+      </select><svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></div>
+      <a class="cta chat" href="https://wa.me/79280485515" rel="noopener" target="_blank"><svg class="icon message" aria-hidden="true"><use href="#i-message"/></svg>Написать в WhatsApp</a>
+      <a class="call" href="tel:+79287777700"><svg class="icon phone" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 777-77-00</a>
+    </div>
+  </dialog>
 </body>
 </html>

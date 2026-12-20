@@ -88,14 +88,14 @@
     ctx.clearRect(-120,-120,240,240)
     ctx.save()
     ctx.globalAlpha = .45
-    ctx.strokeStyle='#b9d9ff'
+    ctx.strokeStyle='#d7d4ff'
     ctx.lineWidth=.32
     ctx.rotate(-.48+.15*sin(time*.45)+current*.72)
     ctx.beginPath()
     ctx.ellipse(0,0,116,42,0,0,tau)
     ctx.stroke()
     const phase = time*.69+current*2
-    ctx.fillStyle='#ffac8a'
+    ctx.fillStyle='#ddceff'
     ctx.globalAlpha=.98
     ctx.beginPath()
     ctx.arc(116*cos(phase),42*sin(phase),2.6,0,tau)
@@ -117,7 +117,7 @@
       groups[group].arc(px,py,r,0,tau)
     }
     groups.forEach((path,i)=>{
-      ctx.fillStyle=current<1&&i<4?'rgb(255,'+Math.round(167+88*current)+','+Math.round(144+111*current)+')':(i>2?'#ffffff':'#add6ff')
+      ctx.fillStyle=current<1&&i<4?'rgb('+Math.round(202+53*current)+','+Math.round(185+70*current)+',255)':(i>2?'#ffffff':'#c6ceff')
       ctx.globalAlpha=.24+i*.15
       ctx.fill(path)
     })
